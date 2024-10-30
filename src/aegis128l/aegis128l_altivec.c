@@ -25,10 +25,8 @@ typedef vector unsigned char aes_block_t;
 #    define AES_BLOCK_XOR(A, B) vec_xor((A), (B))
 #    define AES_BLOCK_AND(A, B) vec_and((A), (B))
 #    define AES_BLOCK_LOAD(A)   vec_xl_be(0, (const unsigned char *) (A))
-
 #    define AES_BLOCK_LOAD_64x2(A, B) \
-        vec_revb(vec_insert((B), vec_promote((unsigned long long) (A), 1), 0))
-
+        vec_revb(vec_insert((A), vec_promote((unsigned long long) (B), 1), 0))
 #    define AES_BLOCK_STORE(A, B) vec_xst_be((B), 0, (unsigned char *) (A))
 #    define AES_ENC(A, B)         vec_cipher_be((A), (B))
 
